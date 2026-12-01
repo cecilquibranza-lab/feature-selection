@@ -1,0 +1,10 @@
+{
+  "description": "An interactive research dashboard for running and comparing Simple GA and correlation-guided feature selection, with live visualizations and exportable results.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
