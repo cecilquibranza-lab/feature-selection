@@ -1,0 +1,88 @@
+FEATURE SELECTION LAB - LOCAL SETUP
+===================================
+
+This project has a Next.js frontend and a Python FastAPI backend. Both must be
+running locally for algorithm simulations and dataset analysis.
+
+REQUIREMENTS
+------------
+
+- Git
+- Node.js 24.22.3 and pnpm 10.34.3 (the versions in .mise.toml)
+- Python 3.10 or newer
+
+The supplied dataset is included at:
+  backend/data/industrial_dataset (1).csv
+
+1. GET THE PROJECT
+------------------
+
+Clone the repository, then open a terminal in the project root (the folder
+containing package.json):
+
+  git clone https://github.com/cecilquibranza-lab/feature-selection.git
+  cd feature-selection
+
+2. INSTALL FRONTEND DEPENDENCIES
+--------------------------------
+
+Install pnpm if it is not already available:
+
+  npm install --global pnpm@10.34.3
+
+From the project root, install the locked dependencies:
+
+  pnpm install --frozen-lockfile
+
+3. INSTALL AND START THE PYTHON BACKEND
+---------------------------------------
+
+Keep the backend running in its own terminal.
+
+Windows PowerShell:
+
+  cd backend
+  py -m venv .venv
+  .\.venv\Scripts\python.exe -m pip install --upgrade pip
+  .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+  .\.venv\Scripts\python.exe -m uvicorn main:app --reload --port 8000
+
+macOS / Linux:
+
+  cd backend
+  python3 -m venv .venv
+  source .venv/bin/activate
+  python -m pip install --upgrade pip
+  pip install -r requirements.txt
+  python -m uvicorn main:app --reload --port 8000
+
+The backend reads the bundled dataset by default. To use a different CSV, set
+GA_DATASET_PATH before starting the backend. The CSV must contain Feature1
+through Feature50 and Target.
+
+Windows PowerShell:
+
+  $env:GA_DATASET_PATH = "C:\path\to\your\industrial_dataset.csv"
+
+macOS / Linux:
+
+  export GA_DATASET_PATH="/path/to/your/industrial_dataset.csv"
+
+4. START THE FRONTEND
+---------------------
+
+Open a second terminal in the project root and run:
+
+  pnpm dev
+
+5. OPEN AND CHECK THE APP
+-------------------------
+
+- Website:      http://localhost:3000
+- Backend health: http://localhost:8000/health
+- API docs:     http://localhost:8000/docs
+
+The dashboard should show "Connected" and report 2,888 dataset rows. Leave both
+the frontend and backend terminals running while using the app. If the
+dashboard reports that the Python engine is not connected, check that the
+backend is running and that http://localhost:8000/health loads successfully.
